@@ -10,6 +10,7 @@ import { trackEvent } from '../utils/analytics';
 export default function Home() {
   const { t } = useTranslation();
   const [showBookingOptions, setShowBookingOptions] = useState(false);
+  const [showTestimonialsTourOptions, setShowTestimonialsTourOptions] = useState(false);
   const [anchorImgIndex, setAnchorImgIndex] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -23,6 +24,10 @@ export default function Home() {
   const featuredTours = [...tukTukTours.slice(0, 2), ...jeepTours.slice(0, 1)];
   const anchorTour = jeepTours.find(t => t.id === 'jeep-boat-anchors') || jeepTours[0];
   const anchorImages = anchorTour?.gallery && anchorTour.gallery.length > 0 ? anchorTour.gallery : [anchorTour.image];
+  const rawTestimonials = t('home.testimonials.items', { returnObjects: true });
+  const testimonials = Array.isArray(rawTestimonials)
+    ? (rawTestimonials as Array<{ author: string; initials: string; meta: string; quote: string }>)
+    : [];
 
   const nextAnchorImg = (e?: MouseEvent) => {
     e?.stopPropagation();
@@ -402,6 +407,125 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials Section (Social Proof right after Featured Tours for optimal conversion) */}
+      {testimonials.length > 0 && (
+        <section className="py-16 md:py-24 bg-white border-b border-brand-brown/10" aria-labelledby="testimonials-heading">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <h2 id="testimonials-heading" className="text-3xl md:text-5xl font-bold text-brand-black mb-4 [text-wrap:balance]">
+                {t('home.testimonials.title')}
+              </h2>
+              <div className="h-1.5 w-24 bg-brand-brown mx-auto rounded-full"></div>
+              <p className="mt-6 text-lg md:text-xl text-brand-black/65 max-w-3xl mx-auto font-medium">
+                {t('home.testimonials.subtitle')}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
+              {testimonials.map((item, idx) => (
+                <article
+                  key={idx}
+                  className="bg-brand-cream border border-brand-brown/15 rounded-3xl p-8 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                        {[...Array(5)].map((_, starIdx) => (
+                          <Star key={starIdx} size={16} className="fill-amber-500 text-amber-500" />
+                        ))}
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-widest text-brand-black/45">
+                        {t('home.testimonials.source_label')}
+                      </span>
+                    </div>
+
+                    <blockquote className="text-brand-black/85 text-base leading-relaxed font-medium whitespace-pre-line my-6">
+                      “{item.quote}”
+                    </blockquote>
+                  </div>
+
+                  <footer className="pt-5 border-t border-brand-brown/10 flex items-center gap-3.5">
+                    <div
+                      className="w-11 h-11 rounded-full bg-brand-brown text-white flex items-center justify-center font-display font-bold text-sm shrink-0"
+                      aria-hidden="true"
+                    >
+                      {item.initials}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-bold text-brand-black text-base leading-snug">{item.author}</p>
+                      <p className="text-xs text-brand-black/60 font-medium tabular-nums mt-0.5">{item.meta}</p>
+                    </div>
+                  </footer>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-12 flex flex-col items-center justify-center gap-4">
+              {!showTestimonialsTourOptions ? (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowTestimonialsTourOptions(true);
+                      trackEvent('choose_tour_click', { location: 'home_testimonials' });
+                    }}
+                    className="px-8 py-4 bg-brand-brown hover:bg-brand-brown-light text-white rounded-full font-bold text-base uppercase tracking-wider transition-all shadow-lg shadow-brand-brown/20 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Calendar size={18} />
+                    {t('home.testimonials.cta_choose_tour')}
+                  </button>
+                  <a
+                    href="https://www.google.com/search?sca_esv=4f170b3dcd6b274d&sxsrf=AKL5yDhNxvROODR8T9l11Nf9fg23lEcfxA:1796207477892&q=taviraroots&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c77coQ4DJ7WnowozYz7Bnp5BBJPZ0hOoGG_odhdQ12luOL75nEadszRtqTvmyNJanDGF89M%3D&uds=AE2AFgZbjKZ8i5s_J48WeJ_WbSXlCabtR86T2weBtBy9TREtVob3JmYrOYBdd3tL84cudS6cYCTfzA2CyGMWCoq9ddeDWB62jj98nT2_gj7yo7Ejtta5nfU&sa=X&ved=2ahUKEwj7iKalwrSYAxVaR6QEHUBfHL0Q3PALegQIGhAF&biw=1920&bih=945&dpr=1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-4 text-brand-black hover:text-brand-brown font-bold text-sm uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    {t('home.testimonials.cta_more_reviews')}
+                    <ChevronRight size={16} />
+                  </a>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-4 w-full">
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 w-full"
+                  >
+                    <Link
+                      to="/tuk-tuk"
+                      className="w-full sm:w-auto px-8 py-4 bg-brand-brown hover:bg-brand-brown-light text-white rounded-full font-bold uppercase tracking-wider text-base shadow-lg shadow-brand-brown/20 transition-all text-center whitespace-nowrap shrink-0"
+                    >
+                      {t('nav.tuk_tuk')}
+                    </Link>
+                    <Link
+                      to="/jipe"
+                      className="w-full sm:w-auto px-8 py-4 bg-brand-brown hover:bg-brand-brown-light text-white rounded-full font-bold uppercase tracking-wider text-base shadow-lg shadow-brand-brown/20 transition-all text-center whitespace-nowrap shrink-0"
+                    >
+                      {t('nav.jeep')}
+                    </Link>
+                    <Link
+                      to="/walking-tours"
+                      className="w-full sm:w-auto px-8 py-4 bg-brand-brown hover:bg-brand-brown-light text-white rounded-full font-bold uppercase tracking-wider text-base shadow-lg shadow-brand-brown/20 transition-all text-center whitespace-nowrap shrink-0"
+                    >
+                      {t('nav.walking_tours')}
+                    </Link>
+                  </motion.div>
+                  <a
+                    href="https://www.google.com/search?sca_esv=4f170b3dcd6b274d&sxsrf=AKL5yDhNxvROODR8T9l11Nf9fg23lEcfxA:1796207477892&q=taviraroots&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c77coQ4DJ7WnowozYz7Bnp5BBJPZ0hOoGG_odhdQ12luOL75nEadszRtqTvmyNJanDGF89M%3D&uds=AE2AFgZbjKZ8i5s_J48WeJ_WbSXlCabtR86T2weBtBy9TREtVob3JmYrOYBdd3tL84cudS6cYCTfzA2CyGMWCoq9ddeDWB62jj98nT2_gj7yo7Ejtta5nfU&sa=X&ved=2ahUKEwj7iKalwrSYAxVaR6QEHUBfHL0Q3PALegQIGhAF&biw=1920&bih=945&dpr=1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-2 text-brand-black hover:text-brand-brown font-bold text-sm uppercase tracking-widest inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    {t('home.testimonials.cta_more_reviews')}
+                    <ChevronRight size={16} />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Attractions Grid (Icons) */}
       <section className="py-16 md:py-24 bg-brand-cream">

@@ -299,7 +299,36 @@
     "cta_box_subtitle": "Réservez maintenant et garantissez votre place pour les meilleurs Tavira Tours et Algarve Tours. Exclusivité et plaisir garantis.",
     "faq_section_title": "Foire Aux Questions sur Tavira Tours",
     "faq_section_subtitle": "Tout ce que vous devez savoir avant de réserver votre visite en TukTuk ou en Jeep à Tavira.",
-    "faq_section_cta": "Voir toutes les Questions Fréquentes"
+    "faq_section_cta": "Voir toutes les Questions Fréquentes",
+    "testimonials": {
+      "kicker": "Avis Google Vérifiés",
+      "title": "Avis Réels sur nos Tavira Tours",
+      "subtitle": "Des expériences authentiques de voyageurs ayant découvert Tavira et la Ria Formosa en visite privée avec nos guides.",
+      "rating_summary": "5.0 sur 5 étoiles · 203 avis sur Google",
+      "source_label": "Google",
+      "cta_choose_tour": "Choisir un Tour",
+      "cta_more_reviews": "Plus d'avis",
+      "items": [
+        {
+          "author": "sjonnie1977",
+          "initials": "GJ",
+          "meta": "Guide local · 13 avis · 35 photos · il y a 2 mois",
+          "quote": "Nous avons fait le tour en tuk tuk Tavira Total et c'était incroyable. Lorie, notre guide, connaissait très bien les sites touristiques et nous a conduits en toute sécurité à travers Tavira. Si vous souhaitez explorer Tavira d'une manière spéciale, réservez sans hésiter un tour en tuk tuk (et bien sûr, espérez avoir Lorie comme guide).\nLorie, merci pour ce beau souvenir !\nGino & John"
+        },
+        {
+          "author": "Michelle Naves",
+          "initials": "MN",
+          "meta": "7 avis · il y a 1 mois",
+          "quote": "Notre expérience à Tavira a été absolument merveilleuse ! João a été extrêmement sympathique et passionné par ce qu'il fait, rendant la balade en tuk-tuk très agréable et instructive. La promenade en bateau a également été une expérience inoubliable et incontournable ! Tout était fantastique et nous recommandons vivement cette expérience. Une façon idéale de découvrir la beauté de Tavira et de la Ria Formosa !"
+        },
+        {
+          "author": "Barbara Johnson",
+          "initials": "BJ",
+          "meta": "1 avis · il y a 2 mois",
+          "quote": "Une excellente visite pour nous faire découvrir Tavira.\nRiche en informations intéressantes, en histoire et en lieux et choses merveilleuses à voir.\nNotre chauffeur était charmant, aimable et ponctuel.\nUn grand merci."
+        }
+      ]
+    }
   },
   "tours": {
     "cidade_tavira": {

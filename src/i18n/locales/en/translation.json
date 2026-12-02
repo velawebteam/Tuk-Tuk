@@ -300,7 +300,36 @@
     "cta_box_subtitle": "Book now and secure your spot on the best Tavira Tours and Algarve Tours. Exclusivity and fun guaranteed.",
     "faq_section_title": "Frequently Asked Questions about Tavira Tours",
     "faq_section_subtitle": "Everything you need to know before booking your TukTuk or Jeep tour in Tavira.",
-    "faq_section_cta": "View all FAQs"
+    "faq_section_cta": "View all FAQs",
+    "testimonials": {
+      "kicker": "Verified Google Reviews",
+      "title": "Real Reviews on our Tavira Tours",
+      "subtitle": "Real stories from travelers who explored Tavira and Ria Formosa on a private tour with our local guides.",
+      "rating_summary": "5.0 out of 5 stars · 203 Google reviews",
+      "source_label": "Google",
+      "cta_choose_tour": "Choose Tour",
+      "cta_more_reviews": "More reviews",
+      "items": [
+        {
+          "author": "sjonnie1977",
+          "initials": "GJ",
+          "meta": "Local Guide · 13 reviews · 35 photos · 2 months ago",
+          "quote": "We did the Tavira Total tuktuk tour and it was amazing. Lorie, our guide, knew a lot about the sights and drove us safely through Tavira. If you want to explore Tavira in a special way, definitely book a tuktuk tour (and of course, hope you have Lorie as your guide).\nLorie, thank you for making this beautiful memory!\nGino & John"
+        },
+        {
+          "author": "Michelle Naves",
+          "initials": "MN",
+          "meta": "7 reviews · a month ago",
+          "quote": "Our experience in Tavira was absolutely wonderful! João was extremely friendly and passionate about what he does, making the tuk-tuk ride very enjoyable and informative. The boat trip was also an unforgettable and unmissable experience! Everything was fantastic and we highly recommend this experience. A perfect way to discover the beauty of Tavira and the Ria Formosa!"
+        },
+        {
+          "author": "Barbara Johnson",
+          "initials": "BJ",
+          "meta": "1 review · 2 months ago",
+          "quote": "An excellent tour to introduce us to Tavira.\nFull of interesting information, history and wonderful things and places to see.\nOur driver was charming, friendly and punctual.\nVery many thanks."
+        }
+      ]
+    }
   },
   "tours": {
     "cidade_tavira": {

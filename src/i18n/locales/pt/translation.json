@@ -300,7 +300,36 @@
     "cta_box_subtitle": "Reserve agora e garanta a sua vaga nos melhores Tavira Tours e Algarve Tours. Exclusividade e diversão garantidas.",
     "faq_section_title": "Perguntas Frequentes sobre Tavira Tours",
     "faq_section_subtitle": "Tudo o que precisa de saber antes de reservar o seu passeio de TukTuk ou Jipe em Tavira.",
-    "faq_section_cta": "Ver todas as Perguntas Frequentes"
+    "faq_section_cta": "Ver todas as Perguntas Frequentes",
+    "testimonials": {
+      "kicker": "Avaliações Verificadas no Google",
+      "title": "Avaliações Reais dos Nossos Tavira Tours",
+      "subtitle": "Experiências reais de quem já descobriu Tavira e a Ria Formosa em passeio privado com os nossos guias.",
+      "rating_summary": "5.0 de 5 estrelas · 203 avaliações no Google",
+      "source_label": "Google",
+      "cta_choose_tour": "Escolher Passeio",
+      "cta_more_reviews": "Mais Avaliações",
+      "items": [
+        {
+          "author": "sjonnie1977",
+          "initials": "GJ",
+          "meta": "Guia local · 13 críticas · 35 fotos · há 2 meses",
+          "quote": "Fizemos o passeio de tuk tuk Tavira Total e foi incrível. A Lorie, nossa guia, sabia muito sobre os pontos turísticos e conduziu-nos com toda a segurança por Tavira. Se quiser explorar Tavira de uma forma especial, reserve definitivamente um passeio de tuk tuk (e, claro, espere ter a Lorie como guia).\nLorie, obrigado por criar esta bela memória!\nGino & John"
+        },
+        {
+          "author": "Michelle Naves",
+          "initials": "MN",
+          "meta": "7 críticas · há 1 mês",
+          "quote": "A nossa experiência em Tavira foi absolutamente maravilhosa! O João foi extremamente simpático e apaixonado pelo que faz, tornando o passeio de tuk-tuk muito agradável e informativo. O passeio de barco foi também uma experiência inesquecível e imperdível! Tudo foi fantástico e recomendamos vivamente esta experiência. Uma forma perfeita de descobrir a beleza de Tavira e da Ria Formosa!"
+        },
+        {
+          "author": "Barbara Johnson",
+          "initials": "BJ",
+          "meta": "1 crítica · há 2 meses",
+          "quote": "Um excelente passeio para nos dar a conhecer Tavira.\nCheio de informações interessantes, história e lugares e coisas maravilhosas para ver.\nO nosso motorista foi encantador, simpático e pontual.\nMuito obrigada."
+        }
+      ]
+    }
   },
   "tours": {
     "cidade_tavira": {
