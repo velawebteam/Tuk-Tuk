@@ -10,13 +10,16 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
+          package-manager-cache: false
       - name: Install Dependencies
-        run: npm install
+        run: |
+          npm ci --ignore-scripts || npm install --ignore-scripts
+          node -e "import('esbuild').then(m => (m.default || m).transformSync('let x=1')).catch(() => process.exit(1))" || node node_modules/esbuild/install.js
       - name: Build Project
         run: npm run build
       - name: Publish to production branch
